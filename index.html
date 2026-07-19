@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="meta-title">Clinical Image Analyzer - Developed by Youness Latef</title>
+  <meta name="description" content="Official website for Clinical Image Analyzer, a professional tool for medical image processing. Developed by Youness Latef.">
+  <link rel="icon" type="image/jpeg" href="app_icon.jpg">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Premium CSS Design System */
+    :root {
+      --bg-color: #080b11;
+      --card-bg: rgba(17, 24, 39, 0.35);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --accent-cyan: #0ea5e9;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-outfit: 'Outfit', 'Inter', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [lang="ar"] {
+      direction: rtl;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-inter);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Background Glow Blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.12;
+      z-index: -1;
+      pointer-events: none;
+      will-change: transform;
+    }
+    
+    .blob-1 {
+      width: 550px;
+      height: 550px;
+      background: var(--accent-cyan);
+      top: -150px;
+      left: -150px;
+      animation: blob-move-1 25s infinite alternate ease-in-out;
+    }
+    
+    .blob-2 {
+      width: 650px;
+      height: 650px;
+      background: var(--accent-purple);
+      bottom: -150px;
+      right: -150px;
+      animation: blob-move-2 30s infinite alternate ease-in-out;
+    }
+    
+    .blob-3 {
+      width: 480px;
+      height: 480px;
+      background: var(--accent-pink);
+      top: 50%;
+      left: 35%;
+      animation: blob-move-3 22s infinite alternate ease-in-out;
+    }
+
+    @keyframes blob-move-1 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(120px, 150px) scale(1.15); }
+      100% { transform: translate(-80px, 60px) scale(0.9); }
+    }
+    
+    @keyframes blob-move-2 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-150px, -100px) scale(0.9); }
+      100% { transform: translate(80px, -150px) scale(1.1); }
+    }
+    
+    @keyframes blob-move-3 {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-80px, 120px) scale(1.2); }
+      100% { transform: translate(120px, -80px) scale(0.85); }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Navigation Bar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(8, 11, 17, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      object-fit: cover;
+    }
+
+    .logo-text {
+      font-family: var(--font-outfit);
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-main) 30%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lang-selector {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .lang-selector:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 180px 0 100px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    @media (max-width: 968px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 140px;
+        gap: 3rem;
+      }
+      .hero-image-wrapper {
+        justify-content: center;
+      }
+    }
+
+    .hero-content h1 {
+      font-family: var(--font-outfit);
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 40%, #e0f2fe 70%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent-cyan);
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 968px) {
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-outfit);
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(139, 92, 246, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* Floating Mockup */
+    .hero-image-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .mockup-container {
+      position: relative;
+      width: 280px;
+      height: 560px;
+      background: #0d131f;
+      border-radius: 40px;
+      border: 10px solid #1c2331;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.15);
+      overflow: hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .mockup-screen {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: radial-gradient(circle at top, #161233 0%, #080b11 100%);
+      text-align: center;
+    }
+
+    .mockup-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 24px;
+      margin-bottom: 2rem;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .mockup-appname {
+      font-family: var(--font-outfit);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .mockup-status {
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      background: rgba(14, 165, 233, 0.08);
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      border: 1px solid rgba(14, 165, 233, 0.15);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-outfit);
+      font-size: 2.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(14, 165, 233, 0.4);
+      background: rgba(17, 24, 39, 0.5);
+      box-shadow: 0 15px 35px -10px rgba(0,0,0,0.6);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-outfit);
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* About Section */
+    .about {
+      padding: 100px 0;
+      background: radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.05) 0%, rgba(0,0,0,0) 60%);
+      border-top: 1px solid var(--card-border);
+    }
+
+    .about-card {
+      background: linear-gradient(135deg, rgba(22, 28, 45, 0.4) 0%, rgba(17, 24, 39, 0.4) 100%);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-card {
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        gap: 2rem;
+      }
+    }
+
+    .about-text h2 {
+      font-family: var(--font-outfit);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text .dev-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-pink);
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-area {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .contact-area h3 {
+      font-family: var(--font-outfit);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-area p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-email {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .contact-email:hover {
+      color: var(--accent-pink);
+      transform: scale(1.02);
+    }
+
+    /* iOS Guide Modal Drawer */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(8, 11, 17, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #111625;
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      max-width: 500px;
+      width: 90%;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+      transform: translateY(20px);
+      transition: var(--transition);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-title {
+      font-family: var(--font-outfit);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent-purple);
+    }
+
+    .modal-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .modal-step {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent-cyan);
+    }
+
+    [lang="ar"] .modal-step {
+      border-left: none;
+      border-right: 3px solid var(--accent-cyan);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding: 2.5rem 0;
+      text-align: center;
+      background: rgba(8, 11, 17, 0.5);
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    footer .copyright {
+      font-size: 0.8rem;
+    }
+
+    /* 
+      Scatter & Gather Premium Scroll Motion Styles
+    */
+    .reveal {
+      opacity: 0;
+      filter: blur(12px);
+      transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    /* Directions for Scattering */
+    .reveal-left {
+      transform: translateX(-100px) rotate(-4deg) scale(0.9);
+    }
+
+    .reveal-right {
+      transform: translateX(100px) rotate(4deg) scale(0.9);
+    }
+
+    .reveal-up {
+      transform: translateY(80px) scale(0.92);
+    }
+
+    .reveal-scale {
+      transform: scale(0.75) translateY(40px);
+    }
+
+    /* Gathered (Active) state in Center */
+    .reveal.active {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0);
+      filter: blur(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo-area">
+        <img src="app_icon.jpg" alt="Logo" class="logo-img">
+        <span class="logo-text" id="header-logo-text">Clinical Image Analyzer</span>
+      </a>
+      
+      <!-- Language Dropdown -->
+      <select class="lang-selector" onchange="switchLanguage(this.value)" id="lang-picker">
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="zh">中文</option>
+        <option value="pt">Português</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="container hero">
+    <div class="hero-content reveal reveal-left">
+      <div class="hero-subtitle" id="hero-subtitle">Professional Image Processing</div>
+      <h1 id="hero-title">Medical Image Analysis <span>Right on Your Device</span></h1>
+      <p class="hero-desc" id="hero-desc">
+        A powerful, secure, offline-first application designed for medical professionals and researchers to analyze clinical images, select regions of interest, and generate detailed PDF reports directly from their devices.
+      </p>
+      
+      <div class="hero-actions">
+        <!-- Path pointing relative to default apk build path in project -->
+        <a href="android_app/build/app/outputs/flutter-apk/app-debug.apk" class="btn btn-primary" id="btn-android" download>Download for Android</a>
+        <a href="javascript:void(0)" onclick="openIOSModal()" class="btn btn-secondary" id="btn-ios">iOS Setup Guide</a>
+      </div>
+    </div>
+    
+    <div class="hero-image-wrapper reveal reveal-right">
+      <div class="mockup-container">
+        <div class="mockup-screen">
+          <img src="app_icon.jpg" alt="App Icon" class="mockup-logo">
+          <h2 class="mockup-appname" id="mockup-title">Clinical Image Analyzer</h2>
+          <span class="mockup-status" id="mockup-status">Offline Core v1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title reveal reveal-scale" id="features-title">Powerful Capabilities</h2>
+      
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card reveal reveal-up" style="transition-delay: 0s;">
+          <div class="feature-icon">🎯</div>
+          <h3 id="feat1-title">Region of Interest</h3>
+          <p id="feat1-desc">Select, analyze and crop specific target regions of medical images with precision tools.</p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="feature-card reveal reveal-up" style="transition-delay: 0.15s;">
+          <div class="feature-icon">📄</div>
+          <h3 id="feat2-title">Instant PDF Reports</h3>
+          <p id="feat2-desc">Generate comprehensive PDF reports containing diagnostic image values, notes, and metrics.</p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="feature-card reveal reveal-up" style="transition-delay: 0.3s;">
+          <div class="feature-icon">🔒</div>
+          <h3 id="feat3-title">100% Offline & Private</h3>
+          <p id="feat3-desc">Privacy-first. All analysis and image adjustments happen on-device without cloud uploads.</p>
+        </div>
+        
+        <!-- Feature 4 -->
+        <div class="feature-card reveal reveal-up" style="transition-delay: 0.45s;">
+          <div class="feature-icon">📱</div>
+          <h3 id="feat4-title">Cross-Platform Tech</h3>
+          <p id="feat4-desc">Built with Flutter for high performance, embedding an optimized and responsive web-app engine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="container">
+      <div class="about-card reveal reveal-scale">
+        <div class="about-text">
+          <h2 id="about-title">The Developer</h2>
+          <div class="dev-name" id="dev-name">Youness Latef</div>
+          <p id="dev-desc">
+            Youness Latef is a dedicated software engineer specializing in cross-platform mobile and web application architectures, medical tool integrations, and secure offline applications. Focused on translating clean code into premium, accessible digital solutions.
+          </p>
+        </div>
+        
+        <div class="contact-area">
+          <h3 id="contact-title">Get in Touch</h3>
+          <p id="contact-desc">For inquiries, partnerships, or support regarding the application, feel free to drop an email.</p>
+          <a href="mailto:younesslatef5@gmail.com" class="contact-email">younesslatef5@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p id="footer-rights">&copy; 2026 Clinical Image Analyzer. All Rights Reserved.</p>
+      <p class="copyright" id="footer-dev-credit">Designed & Developed by Youness Latef</p>
+    </div>
+  </footer>
+
+  <!-- iOS Guide Modal -->
+  <div class="modal-overlay" id="ios-modal" onclick="closeIOSModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 class="modal-title" id="ios-modal-title">iOS Installation Guide</h3>
+      <p class="modal-desc" id="ios-modal-desc">Due to Apple security rules, iOS apps must be signed and built via Xcode on a Mac.</p>
+      
+      <div class="modal-steps">
+        <div class="modal-step" id="ios-step-1">1. Copy the project source folder to a macOS device.</div>
+        <div class="modal-step" id="ios-step-2">2. Install the Flutter SDK and resolve project dependencies.</div>
+        <div class="modal-step" id="ios-step-3">3. Open inside Xcode and build or archive for your device.</div>
+      </div>
+      
+      <button class="btn btn-primary" style="width: 100%; border-radius: 12px; padding: 0.75rem;" onclick="closeIOSModal()" id="ios-close">Close</button>
+    </div>
+  </div>
+
+  <!-- JavaScript Translation Database & Switcher -->
+  <script>
+    const translations = {
+      en: {
+        metaTitle: "Clinical Image Analyzer - Developed by Youness Latef",
+        headerLogoText: "Clinical Image Analyzer",
+        heroSubtitle: "Professional Image Processing",
+        heroTitle: "Medical Image Analysis <span>Right on Your Device</span>",
+        heroDesc: "A powerful, secure, offline-first application designed for medical professionals and researchers to analyze clinical images, select regions of interest, and generate detailed PDF reports directly from their devices.",
+        downloadAndroid: "Download for Android",
+        downloadIOS: "iOS Setup Guide",
+        mockupTitle: "Clinical Image Analyzer",
+        mockupStatus: "Offline Core v1.0.0",
+        featuresTitle: "Powerful Capabilities",
+        feat1Title: "Region of Interest",
+        feat1Desc: "Select, analyze and crop specific target regions of medical images with precision tools.",
+        feat2Title: "Instant PDF Reports",
+        feat2Desc: "Generate comprehensive PDF reports containing diagnostic image values, notes, and metrics.",
+        feat3Title: "100% Offline & Private",
+        feat3Desc: "Privacy-first. All analysis and image adjustments happen on-device without cloud uploads.",
+        feat4Title: "Cross-Platform Tech",
+        feat4Desc: "Built with Flutter for high performance, embedding an optimized and responsive web-app engine.",
+        aboutTitle: "The Developer",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef is a dedicated software engineer specializing in cross-platform mobile and web application architectures, medical tool integrations, and secure offline applications. Focused on translating clean code into premium, accessible digital solutions.",
+        contactTitle: "Get in Touch",
+        contactDesc: "For inquiries, partnerships, or support regarding the application, feel free to drop an email.",
+        footerRights: "© 2026 Clinical Image Analyzer. All Rights Reserved.",
+        footerDevCredit: "Designed & Developed by Youness Latef",
+        iosModalTitle: "iOS Installation Guide",
+        iosModalDesc: "Due to Apple security rules, iOS apps must be signed and built via Xcode on a Mac. Follow these steps to build and run the app:",
+        iosStep1: "1. Copy the project source folder to a macOS device.",
+        iosStep2: "2. Install the Flutter SDK and resolve project dependencies.",
+        iosStep3: "3. Open inside Xcode and build or archive for your device.",
+        iosClose: "Close"
+      },
+      ar: {
+        metaTitle: "محلل الصور السريرية - تطوير يونس لطيف",
+        headerLogoText: "محلل الصور السريرية",
+        heroSubtitle: "معالجة وتحليل الصور باحترافية",
+        heroTitle: "تحليل الصور الطبية <span>مباشرة من جهازك</span>",
+        heroDesc: "تطبيق قوي وآمن يعمل بالكامل دون الحاجة للاتصال بالإنترنت، مصمم للأطباء والباحثين لتحليل الصور الطبية وتحديد مناطق الاهتمام (ROI) مع إنشاء تقارير مفصلة بصيغة PDF وتصديرها مباشرة.",
+        downloadAndroid: "تحميل للأندرويد",
+        downloadIOS: "دليل تثبيت iOS",
+        mockupTitle: "محلل الصور السريرية",
+        mockupStatus: "النواة دون اتصال v1.0.0",
+        featuresTitle: "مميزات وقدرات التطبيق",
+        feat1Title: "تحديد منطقة الاهتمام (ROI)",
+        feat1Desc: "إمكانية قص وتحليل أجزاء معينة ومستهدفة من الصور الطبية باستخدام أدوات دقيقة وسهلة الاستخدام.",
+        feat2Title: "تقارير PDF فورية",
+        feat2Desc: "إنشاء تقارير تشخيصية شاملة بصيغة PDF تتضمن قياسات الصورة والملاحظات ومشاركتها فوراً.",
+        feat3Title: "آمن ويعمل 100% بدون إنترنت",
+        feat3Desc: "أمان وخصوصية كاملة لبيانات المرضى والصور الطبية، حيث تتم جميع المعالجات محلياً دون أي رفع خارجي.",
+        feat4Title: "تكنولوجيا متعددة المنصات",
+        feat4Desc: "تم بناؤه بالكامل باستخدام Flutter لتقديم أداء مستقر وسريع يدمج بين قوة التطبيق الأصيل وسهولة الويب.",
+        aboutTitle: "المطور والمهندس",
+        devName: "يونس لطيف",
+        devDesc: "يونس لطيف هو مهندس برمجيات متخصص في بناء معماريات تطبيقات الهاتف والويب متعددة المنصات، ودمج الأنظمة الطبية، وبناء البرمجيات الآمنة التي تعمل بدون إنترنت. يركز دائماً على تحويل الأكواد البرمجية إلى منتجات وحلول رقمية راقية تلبي احتياجات المستخدمين.",
+        contactTitle: "تواصل معي",
+        contactDesc: "لأي استفسارات، شراكات، أو لطلب الدعم الفني الخاص بالتطبيق، يمكنك مراسلتي مباشرة عبر البريد الإلكتروني.",
+        footerRights: "© 2026 محلل الصور السريرية. جميع الحقوق محفوظة.",
+        footerDevCredit: "صُمم وبُني بواسطة يونس لطيف",
+        iosModalTitle: "دليل تثبيت نظام iOS",
+        iosModalDesc: "بسبب سياسات الأمان التي تفرضها شركة Apple، يجب بناء وتوقيع تطبيقات iOS باستخدام نظام Mac وبرنامج Xcode. خطوات التشغيل:",
+        iosStep1: "1. انقل مجلد كود المشروع بالكامل إلى جهاز Mac.",
+        iosStep2: "2. قم بتثبيت Flutter SDK وتنزيل حزم الاعتماديات للمشروع.",
+        iosStep3: "3. افتح المشروع داخل Xcode وقم ببنائه وتثبيته على جهاز الآيفون الخاص بك.",
+        iosClose: "إغلاق"
+      },
+      es: {
+        metaTitle: "Analizador de Imágenes Clínicas - Desarrollado por Youness Latef",
+        headerLogoText: "Analizador Clínico",
+        heroSubtitle: "Procesamiento de Imágenes Profesional",
+        heroTitle: "Análisis de Imágenes Médicas <span>en tu Dispositivo</span>",
+        heroDesc: "Una aplicación potente, segura y local (offline-first) diseñada para profesionales médicos e investigadores para analizar imágenes clínicas, seleccionar regiones de interés y generar informes PDF detallados directamente desde sus dispositivos.",
+        downloadAndroid: "Descargar para Android",
+        downloadIOS: "Guía de Instalación iOS",
+        mockupTitle: "Analizador Clínico",
+        mockupStatus: "Núcleo Offline v1.0.0",
+        featuresTitle: "Capacidades Potentes",
+        feat1Title: "Región de Interés (ROI)",
+        feat1Desc: "Seleccione, analice y recorte regiones específicas de imágenes médicas con herramientas de precisión.",
+        feat2Title: "Informes PDF Instantáneos",
+        feat2Desc: "Genere informes PDF detallados que contienen valores métricos, notas y compártalos instantáneamente.",
+        feat3Title: "100% Offline y Privado",
+        feat3Desc: "Privacidad garantizada. Todo el análisis se realiza localmente en el dispositivo sin subir nada a la nube.",
+        feat4Title: "Tecnología Multiplataforma",
+        feat4Desc: "Construido con Flutter para un rendimiento óptimo, integrando un motor web rápido y responsivo.",
+        aboutTitle: "El Desarrollador",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef es un ingeniero de software especializado en arquitecturas de aplicaciones móviles y web multiplataforma, integraciones de herramientas médicas y soluciones seguras fuera de línea.",
+        contactTitle: "Contacto",
+        contactDesc: "Para preguntas, asociaciones o soporte técnico de la aplicación, no dude en enviar un correo electrónico.",
+        footerRights: "© 2026 Analizador de Imágenes Clínicas. Todos los derechos reservados.",
+        footerDevCredit: "Diseñado y Desarrollado por Youness Latef",
+        iosModalTitle: "Guía de Instalación para iOS",
+        iosModalDesc: "Debido a las reglas de Apple, las apps de iOS deben firmarse y compilarse con Xcode en una Mac.",
+        iosStep1: "1. Copie la carpeta del proyecto a un dispositivo macOS.",
+        iosStep2: "2. Instale Flutter SDK y resuelva las dependencias del proyecto.",
+        iosStep3: "3. Abra el proyecto en Xcode y compile para su dispositivo.",
+        iosClose: "Cerrar"
+      },
+      fr: {
+        metaTitle: "Analyseur d'Images Cliniques - Développé par Youness Latef",
+        headerLogoText: "Analyseur Clinique",
+        heroSubtitle: "Traitement d'Image Professionnel",
+        heroTitle: "Analyse d'Images Médicales <span>sur votre Appareil</span>",
+        heroDesc: "Une application puissante, sécurisée et locale (offline-first) conçue pour les professionnels de santé et les chercheurs afin d'analyser les images cliniques, de sélectionner des régions d'intérêt et de générer des rapports PDF détaillés directement depuis leurs appareils.",
+        downloadAndroid: "Télécharger pour Android",
+        downloadIOS: "Guide d'installation iOS",
+        mockupTitle: "Analyseur Clinique",
+        mockupStatus: "Noyau Hors-ligne v1.0.0",
+        featuresTitle: "Fonctionnalités Puissantes",
+        feat1Title: "Région d'Intérêt (ROI)",
+        feat1Desc: "Sélectionnez, analysez et recadrez des zones cibles d'images médicales avec des outils de précision.",
+        feat2Title: "Rapports PDF Instantanés",
+        feat2Desc: "Générez des rapports PDF complets contenant des mesures cliniques, des notes et exportez-les instantanément.",
+        feat3Title: "100% Hors-ligne & Sécurisé",
+        feat3Desc: "Confidentialité totale. Tout traitement est effectué localement sans aucun téléchargement sur le cloud.",
+        feat4Title: "Technologie Multiplateforme",
+        feat4Desc: "Développé avec Flutter pour de hautes performances, encapsulant un moteur web réactif et optimisé.",
+        aboutTitle: "Le Développeur",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef est un ingénieur logiciel dédié, spécialisé dans les applications mobiles et web multiplateformes, l'intégration d'outils médicaux et les applications privées hors ligne.",
+        contactTitle: "Contactez-nous",
+        contactDesc: "Pour des demandes d'informations, des opportunités ou du support, n'hésitez pas à nous envoyer un e-mail.",
+        footerRights: "© 2026 Analyseur d'Images Cliniques. Tous droits réservés.",
+        footerDevCredit: "Conçu et Développé par Youness Latef",
+        iosModalTitle: "Guide d'Installation iOS",
+        iosModalDesc: "En raison des politiques de sécurité d'Apple, les applications iOS doivent être compilées avec Xcode sur un Mac.",
+        iosStep1: "1. Copiez le dossier du code source sur un ordinateur macOS.",
+        iosStep2: "2. Installez le SDK Flutter et téléchargez les paquets requis.",
+        iosStep3: "3. Ouvrez le projet dans Xcode et compilez-le pour votre iPhone.",
+        iosClose: "Fermer"
+      },
+      de: {
+        metaTitle: "Klinischer Bildanalysator - Entwickelt von Youness Latef",
+        headerLogoText: "Klinischer Analysator",
+        heroSubtitle: "Professionelle Bildverarbeitung",
+        heroTitle: "Medizinische Bildanalyse <span>direkt auf Ihrem Gerät</span>",
+        heroDesc: "Eine leistungsstarke, sichere Offline-App für Mediziner und Forscher zur Analyse klinischer Bilder, Auswahl von Zielbereichen (ROI) und Erstellung detaillierter PDF-Berichte direkt auf dem Mobilgerät.",
+        downloadAndroid: "Für Android herunterladen",
+        downloadIOS: "iOS Installationsanleitung",
+        mockupTitle: "Klinischer Analysator",
+        mockupStatus: "Offline-Kern v1.0.0",
+        featuresTitle: "Leistungsstarke Funktionen",
+        feat1Title: "Zielbereich (ROI)",
+        feat1Desc: "Auswählen, Analysieren und Zuschneiden bestimmter Regionen medizinischer Bilder mit Präzisionswerkzeugen.",
+        feat2Title: "Sofortige PDF-Berichte",
+        feat2Desc: "Erstellen Sie umfassende PDF-Berichte mit Bildmetriken, Notizen und teilen Sie diese sofort.",
+        feat3Title: "100% Offline & Sicher",
+        feat3Desc: "Privatsphäre garantiert. Alle Analysen finden lokal auf dem Gerät statt – ohne Cloud-Uploads.",
+        feat4Title: "Cross-Plattform Technologie",
+        feat4Desc: "Entwickelt mit Flutter für maximale Performance, integriert mit einer optimierten Web-Engine.",
+        aboutTitle: "Der Entwickler",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef ist ein engagierter Software-Entwickler, spezialisiert auf plattformübergreifende Mobil- und Webanwendungen sowie sichere Offline-Medizintechnik-Tools.",
+        contactTitle: "Kontakt",
+        contactDesc: "Bei Fragen, Partnerschaften oder Support-Anfragen können Sie sich gerne per E-Mail an uns wenden.",
+        footerRights: "© 2026 Klinischer Bildanalysator. Alle Rechte vorbehalten.",
+        footerDevCredit: "Entworfen & Entwickelt von Youness Latef",
+        iosModalTitle: "iOS Installationsanleitung",
+        iosModalDesc: "Aufgrund der Sicherheitsrichtlinien von Apple müssen iOS-Apps über Xcode auf einem Mac kompiliert werden.",
+        iosStep1: "1. Kopieren Sie den Quellcode auf ein macOS-Gerät.",
+        iosStep2: "2. Installieren Sie das Flutter SDK und laden Sie die Pakete herunter.",
+        iosStep3: "3. Öffnen Sie das Projekt in Xcode und kompilieren Sie es für Ihr Gerät.",
+        iosClose: "Schließen"
+      },
+      zh: {
+        metaTitle: "临床图像分析仪 - 由 Youness Latef 开发",
+        headerLogoText: "临床图像分析仪",
+        heroSubtitle: "专业临床图像处理",
+        heroTitle: "医疗图像分析 <span>在您的设备上本地进行</span>",
+        heroDesc: "这是一款强大、安全且优先离线运行的应用程序，专为医疗专业人员和研究人员设计。可在设备上直接分析临床图像、选择感兴趣的区域 (ROI) 并生成详细的 PDF 报告。",
+        downloadAndroid: "安卓版本下载",
+        downloadIOS: "iOS 安装指南",
+        mockupTitle: "临床图像分析仪",
+        mockupStatus: "离线核心 v1.0.0",
+        featuresTitle: "核心功能",
+        feat1Title: "感兴趣区域 (ROI)",
+        feat1Desc: "使用高精度工具选择、分析和裁剪医疗图像的特定区域。",
+        feat2Title: "即时 PDF 报告",
+        feat2Desc: "生成包含图像指标、注解和诊断说明的完整 PDF 报告，并能即时导出分享。",
+        feat3Title: "100% 离线与隐私保护",
+        feat3Desc: "隐私第一。所有分析和图像调整均在本地设备上进行，绝不上传云端，确保数据绝对保密。",
+        feat4Title: "跨平台架构技术",
+        feat4Desc: "基于 Flutter 架构开发以保证高性能，并在底层运行优化且响应迅速的 Web App 引擎。",
+        aboutTitle: "关于开发者",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef 是一位致力于跨平台移动端及网页应用开发的软件工程师。擅长构建安全、高性能的离线工作流工具，精益求精。",
+        contactTitle: "联系我",
+        contactDesc: "如果有任何关于应用的商业咨询、合作或技术支持，欢迎发送电子邮件。",
+        footerRights: "© 2026 临床图像分析仪. 版权所有.",
+        footerDevCredit: "由 Youness Latef 设计与开发",
+        iosModalTitle: "iOS 设备安装指南",
+        iosModalDesc: "受 Apple 系统的安全性限制，iOS 应用程序必须在 Mac 设备上通过 Xcode 进行证书签名和构建打包。",
+        iosStep1: "1. 将项目源代码复制到搭载 macOS 系统的电脑上。",
+        iosStep2: "2. 安装 Flutter SDK 并配置项目依赖库。",
+        iosStep3: "3. 在 Xcode 中打开项目并进行编译构建，然后安装到您的 iPhone 手机上。",
+        iosClose: "关闭"
+      },
+      pt: {
+        metaTitle: "Analisador de Imagens Clínicas - Desenvolvido por Youness Latef",
+        headerLogoText: "Analisador Clínico",
+        heroSubtitle: "Processamento de Imagens Profissional",
+        heroTitle: "Análise de Imagens Médicas <span>no seu Dispositivo</span>",
+        heroDesc: "Um aplicativo poderoso, seguro e offline-first projetado para profissionais médicos e pesquisadores para analisar imagens clínicas, selecionar regiões de interesse e gerar relatórios PDF detalhados diretamente em seus dispositivos.",
+        downloadAndroid: "Baixar para Android",
+        downloadIOS: "Guia de Instalação iOS",
+        mockupTitle: "Analisador Clínico",
+        mockupStatus: "Núcleo Offline v1.0.0",
+        featuresTitle: "Recursos Poderosos",
+        feat1Title: "Região de Interesse (ROI)",
+        feat1Desc: "Selecione, analise e corte regiões específicas de imagens médicas com ferramentas de precisão.",
+        feat2Title: "Relatórios PDF Instantâneos",
+        feat2Desc: "Gere relatórios PDF abrangentes contendo métricas de imagem, anotações e exporte-os instantaneamente.",
+        feat3Title: "100% Offline & Seguro",
+        feat3Desc: "Privacidade total. Todas as análises acontecem localmente no dispositivo sem uploads para nuvem.",
+        feat4Title: "Tecnologia Multiplataforma",
+        feat4Desc: "Desenvolvido com Flutter para alto desempenho, embarcando um motor web rápido e responsivo.",
+        aboutTitle: "O Desenvolvedor",
+        devName: "Youness Latef",
+        devDesc: "Youness Latef é um engenheiro de software dedicado especializado em aplicativos multiplataforma móveis e web, integrações médicas e sistemas seguros offline.",
+        contactTitle: "Entre em contato",
+        contactDesc: "Para perguntas, parcerias ou suporte sobre o aplicativo, sinta-se à vontade para enviar um e-mail.",
+        footerRights: "© 2026 Analizador de Imagens Clínicas. Todos os direitos reservados.",
+        footerDevCredit: "Projetado e Desenvolvido por Youness Latef",
+        iosModalTitle: "Guia de Instalação iOS",
+        iosModalDesc: "Devido às diretrizes de segurança da Apple, apps iOS devem ser assinados e compilados usando o Xcode num Mac.",
+        iosStep1: "1. Copie a pasta do projeto para um dispositivo macOS.",
+        iosStep2: "2. Instale o SDK do Flutter e baixe as dependências do projeto.",
+        iosStep3: "3. Abra o projeto no Xcode e compile para o seu iPhone.",
+        iosClose: "Fechar"
+      }
+    };
+
+    function switchLanguage(lang) {
+      if (!translations[lang]) return;
+      
+      // Update HTML lang attribute
+      document.documentElement.setAttribute('lang', lang);
+      
+      const db = translations[lang];
+      
+      // Update Texts
+      document.getElementById('meta-title').textContent = db.metaTitle;
+      document.getElementById('header-logo-text').textContent = db.headerLogoText;
+      document.getElementById('hero-subtitle').textContent = db.heroSubtitle;
+      document.getElementById('hero-title').innerHTML = db.heroTitle;
+      document.getElementById('hero-desc').textContent = db.heroDesc;
+      document.getElementById('btn-android').textContent = db.downloadAndroid;
+      document.getElementById('btn-ios').textContent = db.downloadIOS;
+      document.getElementById('mockup-title').textContent = db.mockupTitle;
+      document.getElementById('mockup-status').textContent = db.mockupStatus;
+      document.getElementById('features-title').textContent = db.featuresTitle;
+      
+      document.getElementById('feat1-title').textContent = db.feat1Title;
+      document.getElementById('feat1-desc').textContent = db.feat1Desc;
+      document.getElementById('feat2-title').textContent = db.feat2Title;
+      document.getElementById('feat2-desc').textContent = db.feat2Desc;
+      document.getElementById('feat3-title').textContent = db.feat3Title;
+      document.getElementById('feat3-desc').textContent = db.feat3Desc;
+      document.getElementById('feat4-title').textContent = db.feat4Title;
+      document.getElementById('feat4-desc').textContent = db.feat4Desc;
+      
+      document.getElementById('about-title').textContent = db.aboutTitle;
+      document.getElementById('dev-name').textContent = db.devName;
+      document.getElementById('dev-desc').textContent = db.devDesc;
+      document.getElementById('contact-title').textContent = db.contactTitle;
+      document.getElementById('contact-desc').textContent = db.contactDesc;
+      
+      document.getElementById('footer-rights').textContent = db.footerRights;
+      document.getElementById('footer-dev-credit').textContent = db.footerDevCredit;
+      
+      document.getElementById('ios-modal-title').textContent = db.iosModalTitle;
+      document.getElementById('ios-modal-desc').textContent = db.iosModalDesc;
+      document.getElementById('ios-step-1').textContent = db.iosStep1;
+      document.getElementById('ios-step-2').textContent = db.iosStep2;
+      document.getElementById('ios-step-3').textContent = db.iosStep3;
+      document.getElementById('ios-close').textContent = db.iosClose;
+    }
+
+    // Modal Control
+    function openIOSModal() {
+      document.getElementById('ios-modal').classList.add('active');
+    }
+
+    function closeIOSModal() {
+      document.getElementById('ios-modal').classList.remove('active');
+    }
+
+    // Scroll-Driven Entrance Animations (Intersection Observer)
+    document.addEventListener("DOMContentLoaded", function() {
+      const revealElements = document.querySelectorAll(".reveal");
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target); // Animates once on reveal
+          }
+        });
+      }, {
+        threshold: 0.1, // trigger early for mobile compatibility
+        rootMargin: "0px 0px -50px 0px" // trigger slightly before entering screen
+      });
+      
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
